@@ -39,10 +39,12 @@ included.
 | `README.md` | ✅ rewrite as project state | ✅ |
 | `session_log.md` | ✅ keep preamble + write first checkpoint | ✅ |
 | `implementation_plan.md` | ✅ keep skeleton + decision format | ✅ |
+| `LITERATURE.md` | ✅ required — single source of truth for design-pattern references cited from R1.6 comments | ✅ |
 | `docs/agentic-coding-rules.md` | ✅ required, **body unedited** (one canonical copy, C3; header carries the provenance line) | ✅ |
 | `docs/architecture.md` | ✅ required — fill in | ✅ |
 | `docs/rule-provenance.md` | optional — keep if the project will contribute rules back | ✅ |
 | `CLAUDE.md`, `.aider.conf.yml`, `.gemini/settings.json`, `.gitignore` | ✅ | ✅ |
+| `skills/` | optional — skill‑capable tools only; delete otherwise (pointer‑first wrapper, C3: cites the rulebook, never duplicates it) | ✅ |
 | `case-studies/` | ❌ delete | ✅ |
 
 ## Keeping the seed current (promotion side)

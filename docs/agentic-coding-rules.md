@@ -4,6 +4,8 @@
 > origins in `docs/rule-provenance.md`. This body carries zero project references (rule C3:
 > one canonical copy — the provenance index is the only place history touches the rules).
 >
+> **2027-01-01 revision:** Added R1.6 (design-pattern naming in comments; references centralised in `LITERATURE.md`) — author-directive guidance, promoted directly (pipeline bypassed per maintainer).
+>
 > **How to use this document.** This is the shared baseline for every agent session in any
 > project seeded from this repository. Load **Tier 1 (Core)** always; it is deliberately
 > short. Load **Tier 2 (Reference)**, **Part L (Working Memory)** and **Part M (Multi‑Agent)**
@@ -100,6 +102,10 @@ last, and only where settled structure demands them.** Reaching for a pattern be
 structure is stable is premature abstraction.
 *Check:* a newcomer reads top‑down and understands *what* before *how*; no pattern exists that
 no caller or structure justifies.
+
+**R1.6 — Name non-self-evident design patterns in comments.**
+When code applies a recognized design pattern whose presence or intent is not evident from the code, add a brief comment giving the pattern's canonical name (e.g. `// Strategy`, `// Decorator`, `// Factory`). **No literature citation in the comment** — keep it to the name; full references live in `LITERATURE.md` (repo root). Naming a pattern records shared design vocabulary; it is not "documenting the mechanism" (R1.5) — do not expand into step-by-step description. **Never include page references**, in comments or in citations — agents cannot reliably recall them; cite at book level.
+*Check:* every non-self-evident pattern carries a one-word name comment; no comment carries a citation or page number.
 
 ### R2. Classic failure modes — watch‑list
 
@@ -213,6 +219,22 @@ These are how *agents specifically* trigger the classics above. Guard against th
 | Hard‑codes literals that encode policy | R1.4 disguised SoC violation | Classify literal before extracting |
 | Trusts the doc over the code | R2.18 doc/code drift | Code is truth; report drift; enforce docs (M4) |
 | Ignores dependency direction | R2.5 cycles / axis violation | R1.2; enforce with a dependency‑direction check |
+
+**Anti‑rationalization — excuses agents use to skip R1–R3, and why each is wrong** *(reference;
+load on demand — not part of the always‑loaded Tier 1 core)*.
+
+| Rationalization | Reality |
+|---|---|
+| "This is simple — I don't need to pin the contract first." | R3.1/C7: simple units are where undocumented edges hide. The contract is two lines; the rework is two files. |
+| "I'll copy the existing loop/function and adapt it." | R2.10/C3: copying is the single most common agentic failure — the copy drifts silently until something imports it. Import the owner; never reimplement. |
+| "That edge case probably won't happen." | C7: an edge case that is not specified is an edge case that is not handled. Specify it or it ships broken. |
+| "I'll abstract this now so it's ready for future use." | R2.1: rule of three — no hook, parameter, or base class without a caller. Speculative generality costs more than the duplication it removes. |
+| "Tests can come later, once it works." | R3.3/R3.5: the targeted test *is* the intent‑adherence gate; without it you are guessing. Commit only when green. |
+| "The docs say X, so I'll trust them." | R2.18/L10: code is truth, docs are a bug. Verify against the code; report drift — never silently follow a stale claim. |
+| "I'll extract this literal into a constant." | R1.4: classify first — if the literal encodes policy owned elsewhere, extracting it hides a boundary violation. |
+| "More context is safer — I'll load the whole repo." | L5/M7: re‑establishment is ≲10–15% of the window; over‑provisioning buries the signal. |
+| "I'll just quietly fix that wrong doc." | L10: drift is a first‑class finding; a silent doc fix hides the next occurrence. Log it. |
+| "This change touches a few files — no big deal." | R2.6: shotgun surgery. Consolidate behind a single owner so a change is one edit. |
 
 ## PART L — WORKING MEMORY (changelog and session‑continuity rules)
 
@@ -419,6 +441,7 @@ verify → update ledger → repeat.*
 - [ ] No duplicated logic or constant (R1.3, R2.4, R2.10)
 - [ ] Every hard‑coded literal classified: tunable → externalised; policy → boundary fixed
       (R1.4)
+- [ ] Non-self-evident design patterns are named in a brief comment (R1.6); no citation or page number in comments — references live in `LITERATURE.md`
 - [ ] Contract pinned *before* implementation; edges specified (R3.1, C7)
 - [ ] Runnability gate passed, then targeted test passed (R3.3)
 - [ ] Semantic logic generated one unit at a time; only mechanical output batched (R3.4)

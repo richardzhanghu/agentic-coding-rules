@@ -17,6 +17,7 @@ rulebook are pointed to, not duplicated here (one source of truth per fact, rule
 | Current state: what exists, known gaps | `README.md` | session start |
 | What has been done / decided / deferred | `session_log.md` (newest first) + `implementation_plan.md` | session start and closeout |
 | Where rules came from; how a new rule or adjustment gets made | `docs/rule-provenance.md` | proposing a rule, auditing the rulebook, or recording drift that suggests one |
+| Design-pattern references cited from code comments (R1.6) | `LITERATURE.md` | when writing or reviewing pattern comments |
 | ⟨fill: project‑specific docs — API contracts, library references, domain specs⟩ | ⟨fill⟩ | ⟨fill⟩ |
 
 ## Bootstrap protocol (session start)
@@ -75,3 +76,7 @@ Cheapest sufficient gate per step: runnability → targeted test → full suite 
 - **Aider:** reads `AGENTS.md` via `.aider.conf.yml` (`read: AGENTS.md`).
 - **Gemini CLI:** reads `AGENTS.md` via `.gemini/settings.json` (`context.fileName`).
 - **Other tools:** follow the `docs/` table above manually; the rules are tool‑agnostic.
+- **Skill‑capable agents (Claude Code, Codex, Copilot CLI, etc.):** an optional `skills/`
+  wrapper ships with the seed. It is pointer‑first (C3): each skill cites the canonical rule in
+  `docs/agentic-coding-rules.md` and adds trigger/verification scaffolding. It does not replace
+  `AGENTS.md` or the rulebook.

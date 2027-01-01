@@ -22,8 +22,40 @@ A complete pre‑session context system for agentic coding:
   checkpoint schema and decision‑record format already in place.
 - **`docs/rule-provenance.md`** — where every rule came from, and the capture → gate →
   promote pipeline by which new rules get made.
+- **`LITERATURE.md`** — the single source of truth for design-pattern references (GoF,
+  Head First Design Patterns) cited from code comments; comments name the pattern, they
+  never carry a citation or page number (R1.6).
+- **`skills/`** *(optional)* — a SKILL.md distribution wrapper for skill‑capable agents.
+  Derived and pointer‑first: each skill cites the canonical rule in
+  `docs/agentic-coding-rules.md` and adds trigger / verification / anti‑rationalization
+  scaffolding; it never duplicates rule text (C3). The seed remains the canonical artifact.
 - **`case-studies/`** — narrative exhibits: real incidents that produced real rules.
 - **`SETUP.md`** — the one‑shot checklist for dropping this into a new (or existing) project.
+
+## Designed for
+
+This ruleset is built for the constraints that cloud‑first agent tooling assumes away:
+
+- **Local and self‑hosted models.** Pure Markdown — no runtime network calls, no telemetry, no
+  external services. The seed *is* the integration: `AGENTS.md` is auto‑detected by Cline,
+  Aider, Roo Code, Zed, OpenCode, and other tools commonly paired with local backends
+  (Ollama, LM Studio, vLLM).
+- **Limited context windows.** Context economy is load‑bearing, not aspirational: Tier 1 stays
+  deliberately short, Tier 2 / Part L / Part M load on demand, bootstrap is budgeted at
+  ≲10–15% of the working window (L5), and each agent gets minimal relevant context (M7).
+- **Privacy and data protection.** No code or artifact leaves the repository by design;
+  determinism and injected I/O (C5) and explicit escalation triggers (M8) keep work auditable
+  and in‑repo.
+- **Limited hardware / SMB / solo.** No CI, evals, hooks, or plugin marketplace is required for
+  the ruleset to function — it is files. The multi‑agent layer (Part M) is optional and
+  degrades gracefully to a single agent (M10).
+- **Production, vendor‑agnostic.** Language‑, framework‑, and vendor‑independent principles
+  (R1.2 vendor quarantine), enforced by tests and CI rather than prose (C2).
+
+An optional `skills/` wrapper (SKILL.md format) ships for skill‑capable agents. It is a
+*derived, pointer‑first* distribution layer: each skill cites the canonical rule and adds
+trigger/verification scaffolding — it never duplicates rule text (C3). The seed remains the
+canonical artifact; the wrapper does not replace it.
 
 ## How it was derived
 
