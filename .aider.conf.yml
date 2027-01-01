@@ -1,0 +1,5 @@
+# Aider configuration. AGENTS.md is the project's pre-session context (operating
+# principles, verify commands, working-memory protocol). Keep this file minimal;
+# see AGENTS.md for the rules themselves.
+read:
+  - AGENTS.md

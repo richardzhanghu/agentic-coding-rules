@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+
+# Python (example — adjust to the project's stack)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets / env
+.env
